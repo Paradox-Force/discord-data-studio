@@ -24,6 +24,13 @@ import { contextBridge, ipcRenderer } from 'electron'
   onExportProgress: (callback: (progress: any) => void) => {
     ipcRenderer.on('export-progress', (_, progress) => callback(progress))
     return () => ipcRenderer.removeAllListeners('export-progress')
+  },
+  // Server Upload
+  startServerUpload: (options: any) => ipcRenderer.invoke('start-server-upload', options),
+  abortServerUpload: () => ipcRenderer.invoke('abort-server-upload'),
+  onUploadProgress: (callback: (progress: any) => void) => {
+    ipcRenderer.on('upload-progress', (_, progress) => callback(progress))
+    return () => ipcRenderer.removeAllListeners('upload-progress')
   }
 }
 

@@ -23,5 +23,8 @@ interface Window {
     startServerExport: (options: any) => Promise<{ success: boolean; error?: string }>
     abortServerExport: () => Promise<boolean>
     onExportProgress: (callback: (progress: any) => void) => () => void
+    startServerUpload: (options: any) => Promise<{ success: boolean; error?: string }>
+    abortServerUpload: () => Promise<boolean>
+    onUploadProgress: (callback: (progress: any) => void) => () => void
   }
 }

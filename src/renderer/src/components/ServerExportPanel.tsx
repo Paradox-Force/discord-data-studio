@@ -15,9 +15,12 @@ import {
   Link,
   Clock,
   Database,
-  TrendingUp
+  TrendingUp,
+  Upload,
+  ArrowRight
 } from 'lucide-react'
 import { cn } from '../lib/utils'
+import ServerUploadModal from './ServerUploadModal'
 
 interface ExportProgress {
   stage: 'init' | 'channels' | 'messages' | 'media' | 'complete' | 'error'
@@ -40,6 +43,7 @@ const ServerExportPanel: React.FC = () => {
   const [isExporting, setIsExporting] = useState(false)
   const [progress, setProgress] = useState<ExportProgress | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false)
 
   const [options, setOptions] = useState({
     includeText: true,
@@ -147,13 +151,22 @@ const ServerExportPanel: React.FC = () => {
       <div className="w-full max-w-3xl space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="flex justify-center">
+          <div className="flex justify-center gap-4">
             <div className="p-4 bg-primary/20 rounded-2xl ring-1 ring-primary/50">
               <Server className="w-12 h-12 text-primary" />
             </div>
           </div>
           <h1 className="text-4xl font-black gradient-text">Server Log Exporter</h1>
           <p className="text-muted-foreground">Sunucu mesajlarını ve medyaları yerel klasöre kaydet</p>
+          
+          {/* Upload Button */}
+          <button
+            onClick={() => setIsUploadModalOpen(true)}
+            className="mt-4 px-6 py-3 bg-gradient-to-r from-purple-600 to-primary text-white rounded-xl font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 mx-auto"
+          >
+            <Upload className="w-5 h-5" />
+            Sunucuya Yükle (Ters İşlem)
+          </button>
         </div>
 
         {/* Main Card */}
@@ -449,6 +462,12 @@ const ServerExportPanel: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Upload Modal */}
+      <ServerUploadModal 
+        isOpen={isUploadModalOpen}
+        onClose={() => setIsUploadModalOpen(false)}
+      />
     </div>
   )
 }

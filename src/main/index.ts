@@ -13,6 +13,7 @@ import { TrayManager } from './modules/trayManager'
 import { discordWatcher } from './modules/discordWatcher'
 import { userTracker } from './modules/userTracker'
 import { serverExporter } from './modules/serverExporter'
+import { serverUploader } from './modules/serverUploader'
 
 let mainWindow: BrowserWindow
 let trayManager: TrayManager
@@ -299,6 +300,20 @@ app.whenReady().then(() => {
 
   ipcMain.handle('abort-server-export', () => {
     serverExporter.abort()
+    return true
+  })
+
+  // Server Upload handlers
+  ipcMain.handle('start-server-upload', async (_, options) => {
+    return new Promise((resolve) => {
+      serverUploader.uploadToServer(options, (progress) => {
+        mainWindow?.webContents.send('upload-progress', progress)
+      }).then(resolve)
+    })
+  })
+
+  ipcMain.handle('abort-server-upload', () => {
+    serverUploader.abort()
     return true
   })
 
