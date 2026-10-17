@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useStore } from '../store/useStore'
-import { Search, User, Trash2, Terminal, Settings as SettingsIcon, Eye } from 'lucide-react'
+import { Search, User, Trash2, Terminal, Settings as SettingsIcon, Eye, Server } from 'lucide-react'
 import { cn } from '../lib/utils'
 
 const Sidebar: React.FC = () => {
@@ -100,6 +100,20 @@ const Sidebar: React.FC = () => {
             <Eye className="w-5 h-5" />
             <span>Kullanıcı İzleme</span>
             {view === 'userTracking' && <div className="ml-auto w-2 h-2 bg-white rounded-full animate-pulse" />}
+          </button>
+
+          <button 
+            onClick={() => setView('serverExport')}
+            className={cn(
+              "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-left font-bold text-sm border",
+              view === 'serverExport'
+                ? "bg-primary text-primary-foreground border-primary/50 shadow-lg shadow-primary/20" 
+                : "bg-secondary/50 border-border hover:border-primary/50"
+            )}
+          >
+            <Server className="w-5 h-5" />
+            <span>Server Export</span>
+            {view === 'serverExport' && <div className="ml-auto w-2 h-2 bg-white rounded-full animate-pulse" />}
           </button>
 
           <button 

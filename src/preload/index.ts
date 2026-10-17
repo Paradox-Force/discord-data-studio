@@ -16,7 +16,15 @@ import { contextBridge, ipcRenderer } from 'electron'
   removeTrackedUser: (userId: string) => ipcRenderer.invoke('remove-tracked-user', userId),
   getUserChangeLogs: () => ipcRenderer.invoke('get-user-change-logs'),
   fetchUserInfo: (userId: string, token: string) => ipcRenderer.invoke('fetch-user-info', { userId, token }),
-  forceCheckUsers: () => ipcRenderer.invoke('force-check-users')
+  forceCheckUsers: () => ipcRenderer.invoke('force-check-users'),
+  // Server Export
+  validateGuild: (guildId: string, token: string) => ipcRenderer.invoke('validate-guild', { guildId, token }),
+  startServerExport: (options: any) => ipcRenderer.invoke('start-server-export', options),
+  abortServerExport: () => ipcRenderer.invoke('abort-server-export'),
+  onExportProgress: (callback: (progress: any) => void) => {
+    ipcRenderer.on('export-progress', (_, progress) => callback(progress))
+    return () => ipcRenderer.removeAllListeners('export-progress')
+  }
 }
 
 if (process.contextIsolated) {

@@ -12,6 +12,7 @@ import { configManager } from './modules/configManager'
 import { TrayManager } from './modules/trayManager'
 import { discordWatcher } from './modules/discordWatcher'
 import { userTracker } from './modules/userTracker'
+import { serverExporter } from './modules/serverExporter'
 
 let mainWindow: BrowserWindow
 let trayManager: TrayManager
@@ -279,6 +280,25 @@ app.whenReady().then(() => {
 
   ipcMain.handle('sync-channel-cache', async (_, channelId) => {
     await discordWatcher.fetchChannelHistory(channelId)
+    return true
+  })
+
+  // Server Export handlers
+  ipcMain.handle('validate-guild', async (_, { guildId, token }) => {
+    return await serverExporter.validateGuild(guildId, token)
+  })
+
+  ipcMain.handle('start-server-export', async (_, options) => {
+    return new Promise((resolve) => {
+      serverExporter.exportServer(options, (progress) => {
+        // Send progress updates to renderer
+        mainWindow?.webContents.send('export-progress', progress)
+      }).then(resolve)
+    })
+  })
+
+  ipcMain.handle('abort-server-export', () => {
+    serverExporter.abort()
     return true
   })
 

@@ -11,6 +11,7 @@ import { cn } from './lib/utils'
 const DeletedMessagesModal = React.lazy(() => import('./components/DeletedMessagesModal'))
 const SettingsModal = React.lazy(() => import('./components/SettingsModal'))
 const UserTrackingPanel = React.lazy(() => import('./components/UserTrackingPanel'))
+const ServerExportPanel = React.lazy(() => import('./components/ServerExportPanel'))
 
 const App: React.FC = () => {
   const { token, setToken, setChannels, setError, error, reset, isArchiveView, selectedChannelId, view, setView } = useStore()
@@ -144,6 +145,21 @@ const App: React.FC = () => {
           </div>
         }>
           <UserTrackingPanel />
+        </React.Suspense>
+      )
+    }
+
+    if (view === 'serverExport') {
+      return (
+        <React.Suspense fallback={
+          <div className="flex-1 flex items-center justify-center">
+            <div className="flex flex-col items-center gap-4">
+              <Loader2 className="w-12 h-12 text-primary animate-spin" />
+              <p className="text-muted-foreground">Server Export yükleniyor...</p>
+            </div>
+          </div>
+        }>
+          <ServerExportPanel />
         </React.Suspense>
       )
     }

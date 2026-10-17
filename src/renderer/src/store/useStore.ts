@@ -8,7 +8,7 @@ interface AppState {
   messages: DiscordMessage[]
   isLoading: boolean
   isArchiveView: boolean
-  view: 'messages' | 'deleted' | 'settings' | 'userTracking'
+  view: 'messages' | 'deleted' | 'settings' | 'userTracking' | 'serverExport'
   isDeletedModalOpen: boolean
   error: string | null
   currentUserId: string | null
@@ -21,7 +21,7 @@ interface AppState {
   addMessages: (messages: DiscordMessage[]) => void
   setLoading: (loading: boolean) => void
   setArchiveView: (isArchive: boolean) => void
-  setView: (view: 'messages' | 'deleted' | 'settings' | 'userTracking') => void
+  setView: (view: 'messages' | 'deleted' | 'settings' | 'userTracking' | 'serverExport') => void
   setDeletedModalOpen: (isOpen: boolean) => void
   setError: (error: string | null) => void
   setCurrentUserId: (id: string | null) => void

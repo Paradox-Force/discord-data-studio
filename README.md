@@ -1,6 +1,6 @@
 # 📊 Discord Data Studio
 
-> **[Türkçe Döküman](#-turkish-documentation--türkçe-dokümantasyon)** | **English Documentation**
+> **English Documentation** | **[Türkçe Döküman](lang/tr.md)**
 
 ![Discord Data Studio Banner](discord_data_studio_banner_1778274731146.png)
 
@@ -24,6 +24,8 @@ A powerful and modern desktop application designed to analyze, backup, and manag
 - 🔄 **Smart Retry Mechanism**: Automatically retries failed deletions with rate limit handling.
 - 📝 **Per-Message Status**: Each message shows its current status (pending, deleting, success, error).
 
+![Message Deletion Progress](public/message_deleter_process.png)
+
 ### 👁️ User Tracking System
 - 📝 **Username Tracking**: Automatically log user name changes.
 - 🌐 **Global Name Tracking**: Track Discord display name (global name) changes.
@@ -32,6 +34,18 @@ A powerful and modern desktop application designed to analyze, backup, and manag
 - 🟢 **Status Tracking**: Monitor users' online/offline/idle/dnd status in real-time (WebSocket).
 - 📊 **Timeline View**: View all changes chronologically with filtering options.
 - 🎯 **Customizable Tracking**: Choose which features to track for each user.
+
+### 📥 Server Export System
+- 🔍 **Guild ID Export**: Export entire Discord server data with just the server ID.
+- 📂 **Organized Structure**: Each channel gets its own folder with organized content.
+- 💬 **Text Messages**: All messages saved with timestamps in `.txt` files.
+- 🖼️ **Media Download**: Automatically downloads images and videos from messages.
+- 💻 **Code Blocks**: Extracts and saves code blocks (``` formatted) in separate files.
+- 🔗 **Linked Media**: Downloads media shared as links in messages.
+- ⚡ **Rate Limit Protection**: Smart retry mechanism with automatic rate limit handling.
+- 📊 **Real-Time Progress**: Live progress tracking with statistics and elapsed time.
+
+![Server Export Page](public/server_exporter_page.png)
 
 ### ⚙️ Settings and Configuration
 - 🔧 **Settings Panel**: Customize application behavior.
@@ -54,7 +68,7 @@ The main dashboard where you can view DMs, upload JSON archives, and access all 
 ### User Tracking Panel
 Track user changes including username, global name, avatar, banner, and online status in real-time.
 
-![User Tracking Panel](public/user_tracking_page.png)
+![User Tracking Panel](public/tracker_page.png)
 
 ### Deleted History Page
 View messages, pictures, and videos that have been deleted by other users, with channel/server information. Now with pagination support for thousands of messages!
@@ -127,6 +141,34 @@ npm run build:desktop
 
 **Note:** Status tracking requires Discord Gateway connection and works in real-time.
 
+#### Server Export
+1. Click on **"Server Export"** option from the left menu
+2. Enable Developer Mode in Discord (User Settings > Advanced)
+3. Right-click on server → **Copy Server ID**
+4. Paste the Server ID and click **"Validate"**
+5. Click **"Select"** button to choose export folder
+6. Select export options:
+   - ☑️ Text messages
+   - ☑️ Images
+   - ☑️ Videos
+   - ☑️ Code blocks
+   - ☑️ Linked media
+7. Click **"Start Export"** button
+8. Monitor progress (you can abort anytime)
+
+**Export Folder Structure:**
+```
+export_folder/
+└── ServerName_ServerID/
+    ├── channel-1/
+    │   ├── channel-1.txt
+    │   ├── media/
+    │   └── codeblocks/
+    └── export_info.json
+```
+
+**Note:** Large servers may take longer to export. Rate limit protection works automatically.
+
 #### Viewing Deleted Messages
 1. Click on **"Deleted Vault"** option from the left menu
 2. All deleted messages are displayed with channel/server information
@@ -189,6 +231,28 @@ All data is stored locally and securely:
 - Status tracking requires Discord Gateway connection
 - Rate limiting protection is in place (60-second polling interval)
 
+### Server Export System
+
+**Export Features:**
+- Real-time progress tracking
+- Automatic channel discovery
+- Message pagination (100 messages per batch)
+- Media download with retry
+- Code block extraction
+- Linked media detection
+- Export metadata (export_info.json)
+
+**Supported Channel Types:**
+- Text Channels (type 0)
+- Announcement Channels (type 5)
+- Forum Channels (type 15)
+
+**Rate Limit Protection:**
+- 1 second delay between requests
+- Automatic retry on 429 errors
+- Respects Retry-After header
+- Up to 3 retry attempts
+
 ### Deleted Message Tracking
 
 **Features:**
@@ -248,254 +312,3 @@ Thank you for using this project! Don't forget to give it a star ⭐
 ## 📄 License
 
 This project is licensed under the **Apache License 2.0**. See the [LICENSE](LICENSE) file for details.
-
----
-
-# 🇹🇷 Turkish Documentation / Türkçe Dokümantasyon
-
-![Discord Data Studio Banner](discord_data_studio_banner_1778274731146.png)
-
-Discord verilerinizi analiz etmek, yedeklemek ve yönetmek için tasarlanmış, güçlü ve modern bir masaüstü uygulamasıdır.
-
-## ✨ Özellikler
-
-### 📨 Mesaj Yönetimi
-- 🔍 **Gelişmiş Veri İndeksleme**: Tüm DM geçmişinizi ve mesaj verilerinizi hızlıca tarayın ve indeksleyin.
-- 🕵️ **Dedektif Modu (Deleted Message Watcher)**: Karşı tarafın sildiği mesajları anında yakalar ve yerel kasanıza (Vault) kaydeder.
-- 📸 **Medya Pusu Sistemi**: Silinen mesajlardaki resim ve videoları silinmeden önce otomatik olarak indirir ve yedekler.
-- 🧹 **Güvenli Toplu Silme (Purge)**: DM'lerde sadece kendi mesajlarınızı akıllı filtreleme ile saniyeler içinde temizleyin.
-- 📂 **Arşivleme ve Yedekleme**: Mesajlarınızı yerel olarak güvenli bir şekilde saklayın ve istediğiniz zaman çevrimdışı görüntüleyin.
-- 🔄 **Sonsuz Kaydırma Sayfalama**: Silinen mesajları akıllı sayfalama ile görüntüleyin - optimum performans için her seferde 50 mesaj yüklenir.
-
-### 🗑️ Gelişmiş Silme Sistemi
-- 💪 **Hızlı Toplu Silme**: Birden fazla mesajı hızlıca silin (silmeler arası 350ms).
-- 📊 **Gerçek Zamanlı Silme İlerlemesi**: Tam olarak hangi mesajın silindiğini gösteren görsel modal.
-- ⏱️ **Zaman Takibi**: Silme sırasında geçen süre ve tahmini kalan süre görün.
-- ✅ **Başarılı/Hatalı İstatistikler**: Başarılı ve başarısız silmeler için canlı sayaçlar.
-- 🔄 **Akıllı Tekrar Deneme Mekanizması**: Başarısız silmeleri rate limit yönetimiyle otomatik olarak tekrar dener.
-- 📝 **Mesaj Başına Durum**: Her mesaj mevcut durumunu gösterir (bekliyor, siliniyor, başarılı, hata).
-
-### 👁️ Kullanıcı İzleme Sistemi
-- 📝 **Username İzleme**: Kullanıcıların kullanıcı adı değişikliklerini otomatik olarak kaydedin.
-- 🌐 **Global Name İzleme**: Discord görünen isim (display name) değişikliklerini takip edin.
-- 🖼️ **Profil Fotoğrafı İzleme**: Avatar değişikliklerini eski ve yeni görselleriyle birlikte kaydedin.
-- 🎨 **Banner İzleme**: Profil banner değişikliklerini görsel önizleme ile takip edin.
-- 🟢 **Durum İzleme**: Kullanıcıların online/offline/idle/dnd durumlarını gerçek zamanlı olarak izleyin (WebSocket).
-- 📊 **Timeline Görünümü**: Tüm değişiklikleri kronolojik sırayla görüntüleyin ve filtreleyin.
-- 🎯 **Özelleştirilebilir İzleme**: Her kullanıcı için hangi özelliklerin izleneceğini seçin.
-
-### ⚙️ Ayarlar ve Yapılandırma
-- 🔧 **Ayarlar Paneli**: Uygulama davranışını özelleştirin.
-- 🔄 **İzleme Kontrolü**: Silinen mesaj izlemeyi açıp kapatabilme.
-- 💾 **Yerel Veri Saklama**: Tüm veriler güvenli bir şekilde yerel olarak saklanır.
-
-### 🛡️ Güvenlik ve Performans
-- 🛡️ **Anti-Ban Kalkanı**: Discord API limitlerine takılmamak için insan taklidi yapan (jitter) gecikmeler ve cooldown sistemi.
-- ⚡ **Gerçek Zamanlı İzleme**: WebSocket bağlantısı ile anlık durum güncellemeleri.
-- 🎨 **Modern Arayüz**: Karanlık mod odaklı, hızlı ve kullanıcı dostu React tabanlı arayüz.
-- 🚀 **Optimize Performans**: Akıllı sayfalama büyük veri setlerinde yükleme gecikmesini önler.
-
-## 📸 Ekran Görüntüleri
-
-### Ana Panel
-DM'lerinizi görüntüleyebileceğiniz, JSON arşivleri yükleyebileceğiniz ve tüm özelliklere erişebileceğiniz ana panel.
-
-![Dashboard Page](public/dashboard_page.png)
-
-### Kullanıcı İzleme Paneli
-Kullanıcı adı, global isim, avatar, banner ve çevrimiçi durumu dahil olmak üzere kullanıcı değişikliklerini gerçek zamanlı olarak izleyin.
-
-![User Tracking Panel](public/user_tracking_page.png)
-
-### Silinen Mesajlar Sayfası
-Diğer kullanıcılar tarafından silinen mesajları, resimleri ve videoları kanal/sunucu bilgileriyle birlikte görüntüleyin. Artık binlerce mesaj için sayfalama desteği!
-
-![Deleted History Page](public/deleted_history_page.png)
-
-### Ayarlar Paneli
-Silinen mesaj izleme ve diğer tercihleri içeren uygulama davranışını yapılandırın.
-
-![Settings Panel](public/settings_page.png)
-
-### Giriş Sayfası
-Discord token'ınızla kimlik doğrulama yaptığınız giriş ekranı.
-
-![Login Page](public/login_page.png)
-
-## 🚀 Başlangıç
-
-Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin.
-
-### Gereksinimler
-
-- [Node.js](https://nodejs.org/) (v20 veya üzeri önerilir)
-- npm veya yarn
-
-### Kurulum
-
-1. Depoyu klonlayın:
-   ```bash
-   git clone https://github.com/Paradox-Forge/discord-data-studio.git
-   ```
-2. Proje dizinine gidin:
-   ```bash
-   cd discord-data-studio
-   ```
-3. Bağımlılıkları yükleyin:
-   ```bash
-   npm install
-   ```
-
-### Kullanım
-
-Geliştirme modunda başlatmak için:
-
-```bash
-npm run dev
-```
-
-Uygulamayı paketlemek (Build) için:
-
-```bash
-npm run build:desktop
-```
-
-### Özellik Kullanımı
-
-#### Kullanıcı İzleme
-1. Uygulamaya giriş yapın
-2. Sol menüden **"Kullanıcı İzleme"** seçeneğine tıklayın
-3. **"+"** butonuna tıklayarak yeni kullanıcı ekleyin
-4. Discord User ID'sini girin (Discord'da kullanıcıya sağ tık > ID'yi Kopyala)
-5. İzlemek istediğiniz özellikleri seçin:
-   - ☑️ Kullanıcı Adı
-   - ☑️ Global İsim
-   - ☑️ Durum (Online/Offline/Idle/DND)
-   - ☑️ Profil Fotoğrafı
-   - ☑️ Banner
-6. **"Ekle"** butonuna tıklayın
-7. Değişiklikler otomatik olarak timeline'da görünecektir
-
-**Not:** Durum izleme için Discord Gateway bağlantısı gereklidir ve gerçek zamanlı çalışır.
-
-#### Silinen Mesajları Görüntüleme
-1. Sol menüden **"Deleted Vault"** seçeneğine tıklayın
-2. Silinen tüm mesajlar, kanal/sunucu bilgileriyle birlikte görüntülenir
-3. Mesajlardaki görseller ve dosyalar da kaydedilir
-4. Daha fazla mesaj yüklemek için aşağı kaydırın (her seferde 50 mesaj)
-5. Altta yüklenen/toplam mesaj sayısını gösteren sayacı görün
-
-#### Toplu Mesaj Silme
-1. Sol menüden bir DM veya kanal seçin
-2. Sağdaki **Filtreler ve İşlemler** panelini kullanın
-3. Filtreleri ayarlayın (anahtar kelime, tarih, sadece ekler)
-4. Silme limitini girin (0 = hepsi)
-5. **"Mesajları Sil"** butonuna tıklayın
-6. Silmeyi onaylayın
-7. Gerçek zamanlı silme ilerleme modal'ını izleyin:
-   - Hangi mesajın şu anda silindiği
-   - Başarılı/hatalı sayaçlar
-   - Geçen süre
-   - Tahmini kalan süre
-   - Mesaj başına durum
-
-#### Ayarlar
-1. Sol menüden **"Ayarlar"** seçeneğine tıklayın
-2. **"Silinen Mesajları İzle"** toggle'ını açıp kapatabilirsiniz
-3. Değişiklikler otomatik olarak kaydedilir
-
-## 🛠️ Teknoloji Yığını
-
-- **Framework**: [Electron](https://www.electronjs.org/)
-- **Frontend**: [React](https://reactjs.org/) + [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
-- **Networking**: [Axios](https://axios-http.com/) + WebSocket
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Date Handling**: [date-fns](https://date-fns.org/)
-
-## 📁 Veri Depolama
-
-Tüm veriler yerel olarak güvenli bir şekilde saklanır:
-
-- **Windows**: `%APPDATA%\discord-data-studio\`
-  - `config.json` - Uygulama ayarları ve izlenen kullanıcılar
-  - `archives/` - Mesaj arşivleri ve silinen mesajlar
-  - `user_tracking/` - Kullanıcı değişiklik logları
-  - `logs/` - Uygulama logları
-
-## 🎯 Özellik Detayları
-
-### Kullanıcı İzleme Sistemi
-
-**İzlenebilir Özellikler:**
-- **Username**: Kullanıcı adı değişiklikleri (60 saniyede bir kontrol)
-- **Global Name**: Discord görünen isim değişiklikleri (60 saniyede bir kontrol)
-- **Avatar**: Profil fotoğrafı değişiklikleri (60 saniyede bir kontrol)
-- **Banner**: Profil banner değişiklikleri (60 saniyede bir kontrol)
-- **Status**: Online/Offline/Idle/DND durumu (gerçek zamanlı, WebSocket)
-
-**Kısıtlamalar:**
-- Sadece arkadaş listenizdeki veya ortak sunucudaki kullanıcıları izleyebilirsiniz
-- Status izleme için Discord Gateway bağlantısı gereklidir
-- Rate limiting koruması mevcuttur (60 saniye polling interval)
-
-### Silinen Mesaj İzleme
-
-**Özellikler:**
-- Gerçek zamanlı yakalama (WebSocket)
-- Kanal/Sunucu bilgisi gösterimi
-- Medya dosyalarını otomatik indirme
-- Timeline görünümü
-- Filtreleme ve arama
-- Büyük veri setleri için sayfalama (sayfa başına 50 mesaj)
-
-**Desteklenen Kanal Türleri:**
-- Direct Messages (DM)
-- Group DMs
-- Server Channels (Guild)
-
-### Toplu Silme Sistemi
-
-**Performans:**
-- Silmeler arası **350ms gecikme** (hız için optimize edilmiş, rate limitlere saygılı)
-- Rate limit durumunda otomatik tekrar deneme
-- Bireysel mesaj hatalarında devam eder
-- Her mesaj için **gerçek zamanlı görsel geri bildirim**
-
-**Güvenlik:**
-- DM'lerde sadece kendi mesajlarınızı siler
-- Silmeden önce onay dialogu
-- Silme sırasında yanlışlıkla kapatılamaz
-- Başarısız silmeler için detaylı hata mesajları
-
-## ⚠️ Güvenlik Uyarısı
-
-Bu uygulama Discord Kullanıcı Token'ınızı (User Token) kullanır. Bu tür araçların kullanımı Discord Hizmet Koşulları'nı (ToS) ihlal edebilir. Tüm sorumluluk kullanıcıya aittir. 
-
-**Güvenlik Önlemleri:**
-- Token'ınız yalnızca oturum süresince bellekte tutulur
-- Token asla sunucularımıza gönderilmez
-- Tüm veriler yerel olarak saklanır
-- Anti-ban koruması mevcuttur (rate limiting, jitter delays)
-
-**Öneriler:**
-- Ana hesabınızı kullanmayın
-- Alternatif bir hesap kullanın
-- Sorumlu kullanın
-
-## 🤝 Katkıda Bulunma
-
-Katkılarınızı bekliyoruz! Lütfen [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını okuyun.
-
-## 📞 Destek
-
-Sorunlar için [GitHub Issues](https://github.com/Paradox-Forge/discord-data-studio/issues) kullanın.
-
-## 🙏 Teşekkürler
-
-Bu projeyi kullandığınız için teşekkür ederiz! Yıldız ⭐ vermeyi unutmayın.
-
-## 📄 Lisans
-
-Bu proje **Apache License 2.0** ile lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına göz atabilirsiniz.
