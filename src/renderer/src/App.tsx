@@ -176,7 +176,12 @@ const App: React.FC = () => {
                   Archive Mode
                 </span>
               )}
-              {!isArchiveView && selectedChannelId && (
+              {!isArchiveView && selectedChannelId?.toString().startsWith('ghost_') && (
+                <span className="px-2 py-0.5 bg-purple-500/10 text-purple-400 text-[10px] font-bold rounded border border-purple-500/20 uppercase tracking-widest flex items-center gap-1">
+                  👻 Ghost Mode - Discord'da Gözükmüyor
+                </span>
+              )}
+              {!isArchiveView && selectedChannelId && !selectedChannelId.toString().startsWith('ghost_') && (
                 <span className="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded border border-primary/20 uppercase tracking-widest flex items-center gap-1">
                   <div className="w-1 h-1 bg-primary rounded-full animate-pulse" />
                   Live Index

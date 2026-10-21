@@ -9,6 +9,7 @@ const Sidebar: React.FC = () => {
   const [manualId, setManualId] = useState('')
   const [targetUserId, setTargetUserId] = useState('')
   const [isAdding, setIsAdding] = useState(false)
+  const [ghostMode, setGhostMode] = useState(false)
   const isLoadingChannels = channels.length === 0 && token
 
   const handleAddManual = async () => {
@@ -19,18 +20,49 @@ const Sidebar: React.FC = () => {
 
       // If user provided a User ID but no Channel ID, we must find/create the DM
       if (targetUserId && !manualId) {
-        const response = await fetch(`https://discord.com/api/v9/users/@me/channels`, {
-          method: 'POST',
-          headers: { 
-            Authorization: token!,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ recipient_id: targetUserId })
-        })
-        if (response.ok) {
-          const channel = await response.json()
-          finalChannelId = channel.id
-          addChannel(channel)
+        if (ghostMode) {
+          // Ghost Mode: Create virtual channel WITHOUT creating DM on Discord
+          // We'll get user info when messages are loaded
+          
+          // Create a virtual channel object with minimal info
+          const virtualChannel = {
+            id: `ghost_${targetUserId}`, // Virtual channel ID
+            type: 1, // DM type
+            recipients: [{
+              id: targetUserId,
+              username: `User ${targetUserId.slice(0, 4)}...`, // Placeholder
+              avatar: null,
+              discriminator: '0000'
+            }],
+            last_message_id: null,
+            name: `👻 Ghost User`,
+            is_ghost: true // Flag to identify ghost channels
+          }
+          
+          addChannel(virtualChannel)
+          finalChannelId = virtualChannel.id
+          
+          console.log('Ghost channel created without Discord DM')
+        } else {
+          // Normal Mode: Create DM on Discord
+          const response = await fetch(`https://discord.com/api/v9/users/@me/channels`, {
+            method: 'POST',
+            headers: { 
+              Authorization: token!,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ recipient_id: targetUserId })
+          })
+          if (response.ok) {
+            const channel = await response.json()
+            finalChannelId = channel.id
+            addChannel(channel)
+          } else {
+            const errorData = await response.json()
+            alert(`DM oluşturulamadı: ${errorData.message || 'Geçersiz User ID'}`)
+            setIsAdding(false)
+            return
+          }
         }
       } else if (manualId) {
         // If Channel ID is provided, try to fetch it directly
@@ -40,6 +72,10 @@ const Sidebar: React.FC = () => {
         if (response.ok) {
           const channel = await response.json()
           addChannel(channel)
+        } else {
+          alert('Kanal bulunamadı veya erişim yok')
+          setIsAdding(false)
+          return
         }
       }
 
@@ -47,11 +83,13 @@ const Sidebar: React.FC = () => {
         setSelectedChannelId(finalChannelId)
         setManualId('')
         setTargetUserId('')
+        setGhostMode(false)
       } else {
-        alert('Could not identify channel. Check IDs.')
+        alert('Kanal tanımlanamadı. ID\'leri kontrol edin.')
       }
     } catch (err) {
-      alert('Failed to index channel')
+      console.error('Error:', err)
+      alert('İşlem başarısız oldu')
     } finally {
       setIsAdding(false)
     }
@@ -155,6 +193,23 @@ const Sidebar: React.FC = () => {
               onChange={(e) => setTargetUserId(e.target.value)}
               className="w-full px-2.5 py-1 bg-background border border-border rounded-md text-[10px] outline-none focus:ring-1 focus:ring-primary transition-all"
             />
+            
+            {/* Ghost Mode Checkbox */}
+            {targetUserId && (
+              <label className="flex items-center gap-2 px-2 py-1.5 bg-purple-500/10 border border-purple-500/30 rounded-md cursor-pointer hover:bg-purple-500/20 transition-all">
+                <input
+                  type="checkbox"
+                  checked={ghostMode}
+                  onChange={(e) => setGhostMode(e.target.checked)}
+                  className="w-3 h-3 accent-purple-500"
+                />
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] font-bold text-purple-400">👻 Gizli Mod</span>
+                  <span className="text-[8px] text-muted-foreground">(DM'de gözükmesin)</span>
+                </div>
+              </label>
+            )}
+            
             <div className="flex gap-1.5">
               <input
                 type="text"
@@ -197,6 +252,7 @@ const Sidebar: React.FC = () => {
         ) : (
           <div className="p-2 space-y-1">
             {filteredChannels.map(channel => {
+              const isGhost = channel.id?.toString().startsWith('ghost_')
               const recipient = channel.recipients?.[0]
               const name = recipient?.username || 'Group DM'
               const avatar = recipient ? `https://cdn.discordapp.com/avatars/${recipient.id}/${recipient.avatar}.png` : null
@@ -207,13 +263,23 @@ const Sidebar: React.FC = () => {
                   key={channel.id}
                   onClick={() => {
                     setSelectedChannelId(channel.id)
-                    window.api.syncChannelCache(channel.id)
+                    if (!isGhost) {
+                      window.api.syncChannelCache(channel.id)
+                    }
                   }}
                   className={cn(
-                    "w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-all text-left group",
-                    isSelected ? "bg-primary text-primary-foreground shadow-lg" : "hover:bg-secondary/80"
+                    "w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-all text-left group relative",
+                    isSelected ? "bg-primary text-primary-foreground shadow-lg" : "hover:bg-secondary/80",
+                    isGhost && "ring-1 ring-purple-500/50"
                   )}
                 >
+                  {/* Ghost Badge */}
+                  {isGhost && (
+                    <div className="absolute -top-1 -right-1 w-5 h-5 bg-purple-500 rounded-full flex items-center justify-center text-[10px] shadow-lg">
+                      👻
+                    </div>
+                  )}
+                  
                   <div className="relative shrink-0">
                     {avatar && recipient.avatar ? (
                       <img src={avatar} className="w-10 h-10 rounded-full" alt="" />
@@ -224,7 +290,14 @@ const Sidebar: React.FC = () => {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium truncate">{name}</p>
+                    <p className="font-medium truncate flex items-center gap-2">
+                      {name}
+                      {isGhost && (
+                        <span className="text-[9px] px-1.5 py-0.5 bg-purple-500/20 text-purple-400 rounded border border-purple-500/30">
+                          GHOST
+                        </span>
+                      )}
+                    </p>
                     <p className={cn(
                       "text-xs truncate",
                       isSelected ? "text-primary-foreground/70" : "text-muted-foreground"

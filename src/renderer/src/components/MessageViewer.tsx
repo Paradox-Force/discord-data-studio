@@ -13,6 +13,124 @@ const MessageViewer: React.FC = () => {
 
   const fetchMessages = useCallback(async (before?: string) => {
     if (!token || !selectedChannelId) return
+    
+    // Check if this is a ghost channel
+    const isGhost = selectedChannelId.toString().startsWith('ghost_')
+    
+    if (isGhost) {
+      // For ghost channels, we need to find the actual DM channel
+      const userId = selectedChannelId.replace('ghost_', '')
+      
+      setLoading(true)
+      
+      try {
+        let actualChannelId = null
+        
+        // Step 1: Get all existing DM channels
+        const channelsResponse = await fetch('https://discord.com/api/v9/users/@me/channels', {
+          headers: { Authorization: token }
+        })
+        
+        if (channelsResponse.ok) {
+          const allChannels = await channelsResponse.json()
+          const existingDM = allChannels.find((ch: any) => 
+            ch.type === 1 && ch.recipients?.[0]?.id === userId
+          )
+          
+          if (existingDM) {
+            actualChannelId = existingDM.id
+            
+            // Update ghost channel with real user info
+            const { channels, addChannel } = useStore.getState()
+            const ghostChannel = channels.find(ch => ch.id === selectedChannelId)
+            if (ghostChannel && existingDM.recipients?.[0]) {
+              const updatedChannel = {
+                ...ghostChannel,
+                recipients: existingDM.recipients,
+                name: `👻 ${existingDM.recipients[0].username}`,
+                _realChannelId: actualChannelId // Store real channel ID
+              }
+              addChannel(updatedChannel)
+            }
+          }
+        }
+        
+        // Step 2: If no DM exists, create and immediately close it
+        if (!actualChannelId) {
+          console.log('Creating DM temporarily...')
+          
+          const createResponse = await fetch('https://discord.com/api/v9/users/@me/channels', {
+            method: 'POST',
+            headers: { 
+              Authorization: token,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ recipient_id: userId })
+          })
+          
+          if (createResponse.ok) {
+            const dmData = await createResponse.json()
+            actualChannelId = dmData.id
+            
+            // Update ghost channel
+            const { channels, addChannel } = useStore.getState()
+            const ghostChannel = channels.find(ch => ch.id === selectedChannelId)
+            if (ghostChannel && dmData.recipients?.[0]) {
+              const updatedChannel = {
+                ...ghostChannel,
+                recipients: dmData.recipients,
+                name: `👻 ${dmData.recipients[0].username}`,
+                _realChannelId: actualChannelId
+              }
+              addChannel(updatedChannel)
+            }
+            
+            // IMMEDIATELY close the DM to minimize visibility
+            // This removes it from the active DM list
+            try {
+              await fetch(`https://discord.com/api/v9/channels/${actualChannelId}`, {
+                method: 'DELETE',
+                headers: { Authorization: token }
+              })
+              console.log('DM closed immediately')
+            } catch (e) {
+              console.warn('Could not close DM:', e)
+            }
+          }
+        }
+        
+        // Step 3: Fetch messages
+        if (actualChannelId) {
+          try {
+            const fetched = await discordApi.getMessages(token, actualChannelId, before)
+            
+            if (fetched.length < 50) setHasMore(false)
+            
+            if (before) {
+              addMessages(fetched)
+            } else {
+              setMessages(fetched)
+              setHasMore(true)
+            }
+          } catch (err: any) {
+            console.error('Failed to fetch ghost messages:', err)
+            if (!before) {
+              setMessages([])
+              setHasMore(false)
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Ghost channel error:', err)
+        setMessages([])
+        setHasMore(false)
+      } finally {
+        setLoading(false)
+      }
+      return
+    }
+    
+    // Normal channel logic
     setLoading(true)
     try {
       const fetched = await discordApi.getMessages(token, selectedChannelId, before)
