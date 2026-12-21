@@ -71,9 +71,9 @@ const App: React.FC = () => {
 
   if (!token) {
     return (
-      <div className="flex flex-col h-screen bg-background">
+      <div className="flex flex-col h-screen bg-[#0a0a0f]">
         <TitleBar />
-        <div className="flex flex-col items-center justify-center flex-1 p-4 animate-in fade-in duration-700 relative overflow-hidden">
+        <div className="flex flex-col items-center justify-center flex-1 p-4 relative overflow-hidden">
           {/* Decorative elements */}
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-pulse" />
           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/20 rounded-full blur-[120px] animate-pulse" />
@@ -217,7 +217,7 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-background overflow-hidden animate-in fade-in duration-500">
+    <div className="flex flex-col h-screen bg-[#0a0a0f] overflow-hidden">
       <TitleBar />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
