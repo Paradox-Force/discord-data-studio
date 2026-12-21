@@ -9,8 +9,12 @@ export default function TitleBar() {
     const appWindow = getCurrentWindow();
     
     const checkMaximized = async () => {
-      const maximized = await appWindow.isMaximized();
-      setIsMaximized(maximized);
+      try {
+        const maximized = await appWindow.isMaximized();
+        setIsMaximized(maximized);
+      } catch (error) {
+        console.error('Error checking maximized state:', error);
+      }
     };
     
     checkMaximized();
@@ -25,19 +29,38 @@ export default function TitleBar() {
   }, []);
 
   const handleMinimize = async () => {
-    const appWindow = getCurrentWindow();
-    await appWindow.minimize();
+    try {
+      console.log('Minimize clicked');
+      const appWindow = getCurrentWindow();
+      console.log('Window object:', appWindow);
+      await appWindow.minimize();
+      console.log('Minimize successful');
+    } catch (error) {
+      console.error('Error minimizing:', error);
+    }
   };
 
   const handleMaximize = async () => {
-    const appWindow = getCurrentWindow();
-    await appWindow.toggleMaximize();
-    setIsMaximized(!isMaximized);
+    try {
+      console.log('Maximize clicked');
+      const appWindow = getCurrentWindow();
+      await appWindow.toggleMaximize();
+      setIsMaximized(!isMaximized);
+      console.log('Maximize successful');
+    } catch (error) {
+      console.error('Error maximizing:', error);
+    }
   };
 
   const handleClose = async () => {
-    const appWindow = getCurrentWindow();
-    await appWindow.close();
+    try {
+      console.log('Close clicked');
+      const appWindow = getCurrentWindow();
+      await appWindow.close();
+      console.log('Close successful');
+    } catch (error) {
+      console.error('Error closing:', error);
+    }
   };
 
   return (
@@ -56,6 +79,7 @@ export default function TitleBar() {
       <div className="flex items-center">
         {/* Minimize */}
         <button
+          type="button"
           onClick={handleMinimize}
           className="w-12 h-8 flex items-center justify-center text-gray-400 hover:text-gray-200 transition-colors"
           aria-label="Minimize"
@@ -65,6 +89,7 @@ export default function TitleBar() {
 
         {/* Maximize/Restore */}
         <button
+          type="button"
           onClick={handleMaximize}
           className="w-12 h-8 flex items-center justify-center text-gray-400 hover:text-gray-200 transition-colors"
           aria-label={isMaximized ? "Restore" : "Maximize"}
@@ -74,6 +99,7 @@ export default function TitleBar() {
 
         {/* Close */}
         <button
+          type="button"
           onClick={handleClose}
           className="w-12 h-8 flex items-center justify-center text-gray-400 hover:text-red-400 transition-colors"
           aria-label="Close"
