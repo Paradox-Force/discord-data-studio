@@ -54,7 +54,8 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' https://discord.com https://cdn.discordapp.com wss://gateway.discord.gg; img-src 'self' https://cdn.discordapp.com data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"
+      "csp": "default-src 'self'; connect-src 'self' https://discord.com https://cdn.discordapp.com wss://gateway.discord.gg; img-src 'self' https://cdn.discordapp.com data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'",
+      "capabilities": ["default"]
     }
   },
   "plugins": {}
