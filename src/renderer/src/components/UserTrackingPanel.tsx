@@ -341,7 +341,7 @@ const UserTrackingPanel: React.FC = () => {
               )}
             </div>
             <div className="flex gap-2">
-              {window.api.forceCheckUsers && (
+              {window.api?.forceCheckUsers && (
                 <button
                   onClick={async () => {
                     console.log('Force checking users...')
@@ -370,7 +370,7 @@ const UserTrackingPanel: React.FC = () => {
               </button>
             </div>
           </div>
-          {!window.api.forceCheckUsers && (
+          {!window.api?.forceCheckUsers && (
             <div className="mt-2 p-2 bg-yellow-500/10 border border-yellow-500/20 rounded text-xs text-yellow-400">
               ⚠️ Uygulamayı yeniden başlatın: "🔄 Şimdi Kontrol Et" butonu için gerekli
             </div>
