@@ -4,9 +4,10 @@ import { Minus, Square, X } from 'lucide-react';
 
 export default function TitleBar() {
   const [isMaximized, setIsMaximized] = useState(false);
-  const appWindow = getCurrentWindow();
 
   useEffect(() => {
+    const appWindow = getCurrentWindow();
+    
     const checkMaximized = async () => {
       const maximized = await appWindow.isMaximized();
       setIsMaximized(maximized);
@@ -21,11 +22,23 @@ export default function TitleBar() {
     return () => {
       unlisten.then(fn => fn());
     };
-  }, [appWindow]);
+  }, []);
 
-  const handleMinimize = () => appWindow.minimize();
-  const handleMaximize = () => appWindow.toggleMaximize();
-  const handleClose = () => appWindow.close();
+  const handleMinimize = async () => {
+    const appWindow = getCurrentWindow();
+    await appWindow.minimize();
+  };
+
+  const handleMaximize = async () => {
+    const appWindow = getCurrentWindow();
+    await appWindow.toggleMaximize();
+    setIsMaximized(!isMaximized);
+  };
+
+  const handleClose = async () => {
+    const appWindow = getCurrentWindow();
+    await appWindow.close();
+  };
 
   return (
     <div 
