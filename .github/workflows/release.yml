@@ -59,8 +59,9 @@ jobs:
             - ⚙️ **Settings**: Customizable preferences and configurations
 
             ### Installation
-            - **Windows Installer (.msi)**: Recommended for most users
-            - **Windows Portable (.exe)**: No installation required
+            - **Windows Installer (.msi)**: Recommended for most users - full installation with shortcuts
+            - **Windows Setup (.exe)**: Alternative installer with more options
+            - **Portable (.exe)**: No installation required - run directly from any folder
 
             ### Full Changelog
             See all changes: https://github.com/${{ github.repository }}/compare/${{ github.ref_name }}
@@ -82,3 +83,9 @@ jobs:
         with:
           name: discord-data-studio-exe
           path: src-tauri/target/release/bundle/nsis/*.exe
+
+      - name: Upload Portable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: discord-data-studio-portable
+          path: src-tauri/target/release/bundle/portable/*.exe
