@@ -42,18 +42,17 @@ export default function TitleBar() {
 
   return (
     <div 
-      data-tauri-drag-region
       className="h-8 bg-background flex items-center justify-between px-3 select-none"
     >
-      {/* Logo ve Başlık */}
-      <div className="flex items-center gap-2 text-sm text-gray-300" data-tauri-drag-region>
+      {/* Logo ve Başlık - Drag Region */}
+      <div className="flex items-center gap-2 text-sm text-gray-300 flex-1" data-tauri-drag-region>
         <div className="w-5 h-5 bg-gradient-to-br from-blue-500 to-purple-600 rounded flex items-center justify-center text-white text-xs font-bold">
           D
         </div>
         <span className="font-medium">Discord Data Studio</span>
       </div>
 
-      {/* Window Controls - Minimal Dark Style */}
+      {/* Window Controls - NO drag region */}
       <div className="flex items-center">
         {/* Minimize */}
         <button
