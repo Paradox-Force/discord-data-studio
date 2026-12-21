@@ -84,26 +84,6 @@
   @apply bg-primary/50;
 }
 
-.glass {
-  background: rgba(15, 15, 20, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-400;
-}
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
 /* Custom Titlebar - Tauri Drag Region */
 [data-tauri-drag-region] {
   -webkit-app-region: drag;
