@@ -1,6 +1,6 @@
 {
   "name": "discord-data-studio",
-  "version": "1.7.5",
+  "version": "1.7.6",
   "description": "Discord verilerinizi analiz etmek için kullanabileceğiniz bir araç",
   "type": "module",
   "scripts": {
