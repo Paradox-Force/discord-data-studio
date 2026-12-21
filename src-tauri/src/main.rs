@@ -36,9 +36,11 @@ fn main() {
             
             // File operation commands
             files::select_directory,
+            files::select_folder,
             files::download_attachments,
             files::save_archive,
             files::load_archive,
+            files::toggle_dev_tools,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

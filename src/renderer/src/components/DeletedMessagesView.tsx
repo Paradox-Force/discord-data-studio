@@ -26,7 +26,7 @@ const DeletedMessagesView: React.FC = () => {
   const loadDeletedMessages = async () => {
     setLoading(true)
     try {
-      const allLogs = await (window as any).electron.ipcRenderer.invoke('get-all-logs')
+      const allLogs = await window.api.getAllLogs()
       // Sadece silinmiş olarak işaretlenenleri filtrele
       const deleted = allLogs
         .filter((msg: any) => msg.deleted)

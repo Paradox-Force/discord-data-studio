@@ -1,7 +1,6 @@
 /// <reference types="vite/client" />
 
 interface Window {
-  electron: any
   api: {
     selectFolder: () => Promise<string>
     selectDirectory: () => Promise<string>

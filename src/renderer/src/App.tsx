@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useStore } from './store/useStore'
 import { discordApi } from './services/discordApi'
+import { initTauriBridge } from './lib/tauri-bridge'
 import TitleBar from './components/TitleBar'
 import SplashScreen from './components/SplashScreen'
 import Sidebar from './components/Sidebar'
@@ -21,6 +22,11 @@ const App: React.FC = () => {
   const [isVerifying, setIsVerifying] = useState(false)
   const [isLoadingChannels, setIsLoadingChannels] = useState(false)
   const [showSplash, setShowSplash] = useState(true)
+
+  // Initialize Tauri bridge on mount
+  useEffect(() => {
+    initTauriBridge()
+  }, [])
 
   const handleLogin = async () => {
     if (!inputToken) return
