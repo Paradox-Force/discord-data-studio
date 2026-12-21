@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { appWindow } from '@tauri-apps/api/window';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Minus, Square, X, Maximize2 } from 'lucide-react';
 
 export default function TitleBar() {
   const [isMaximized, setIsMaximized] = useState(false);
+  const appWindow = getCurrentWindow();
 
   useEffect(() => {
     const checkMaximized = async () => {
@@ -20,7 +21,7 @@ export default function TitleBar() {
     return () => {
       unlisten.then(fn => fn());
     };
-  }, []);
+  }, [appWindow]);
 
   const handleMinimize = () => appWindow.minimize();
   const handleMaximize = () => appWindow.toggleMaximize();
