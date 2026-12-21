@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useStore } from './store/useStore'
 import { discordApi } from './services/discordApi'
+import TitleBar from './components/TitleBar'
 import Sidebar from './components/Sidebar'
 import MessageViewer from './components/MessageViewer'
 import FilterPanel from './components/FilterPanel'
@@ -63,10 +64,12 @@ const App: React.FC = () => {
 
   if (!token) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 animate-in fade-in duration-700 relative overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/20 rounded-full blur-[120px] animate-pulse" />
+      <div className="flex flex-col h-screen bg-background">
+        <TitleBar />
+        <div className="flex flex-col items-center justify-center flex-1 p-4 animate-in fade-in duration-700 relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-pulse" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/20 rounded-full blur-[120px] animate-pulse" />
         
         <div className="w-full max-w-md space-y-8 glass p-10 rounded-[2rem] border border-white/10 shadow-2xl relative z-10 animate-float">
           <div className="text-center space-y-3">
@@ -206,12 +209,15 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden animate-in fade-in duration-500">
-      <Sidebar />
-      {renderMainContent()}
-      <React.Suspense fallback={null}>
-        <DeletedMessagesModal />
-      </React.Suspense>
+    <div className="flex flex-col h-screen bg-background overflow-hidden animate-in fade-in duration-500">
+      <TitleBar />
+      <div className="flex flex-1 overflow-hidden">
+        <Sidebar />
+        {renderMainContent()}
+        <React.Suspense fallback={null}>
+          <DeletedMessagesModal />
+        </React.Suspense>
+      </div>
     </div>
   )
 }
