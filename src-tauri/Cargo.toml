@@ -1,6 +1,6 @@
 [package]
 name = "discord-data-studio"
-version = "1.7.1"
+version = "1.7.2"
 description = "Discord Data Studio - Tauri Edition"
 authors = ["Burak Behlül"]
 license = "ISC"
