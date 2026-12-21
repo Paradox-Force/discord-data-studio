@@ -1,7 +1,7 @@
 use tauri::command;
 
 #[command]
-pub async fn start_server_upload(data: String) -> Result<(), String> {
+pub async fn start_server_upload(_data: String) -> Result<(), String> {
     Ok(())
 }
 

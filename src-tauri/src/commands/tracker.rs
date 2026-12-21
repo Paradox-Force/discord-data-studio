@@ -1,12 +1,12 @@
 use tauri::command;
 
 #[command]
-pub async fn add_tracked_user(user_id: String) -> Result<(), String> {
+pub async fn add_tracked_user(_user_id: String) -> Result<(), String> {
     Ok(())
 }
 
 #[command]
-pub async fn remove_tracked_user(user_id: String) -> Result<(), String> {
+pub async fn remove_tracked_user(_user_id: String) -> Result<(), String> {
     Ok(())
 }
 
@@ -16,7 +16,7 @@ pub async fn get_user_change_logs() -> Result<Vec<String>, String> {
 }
 
 #[command]
-pub async fn fetch_user_info(user_id: String) -> Result<String, String> {
+pub async fn fetch_user_info(_user_id: String) -> Result<String, String> {
     Ok("{}".to_string())
 }
 

@@ -6,6 +6,6 @@ pub async fn get_config() -> Result<String, String> {
 }
 
 #[command]
-pub async fn update_config(config: String) -> Result<(), String> {
+pub async fn update_config(_config: String) -> Result<(), String> {
     Ok(())
 }

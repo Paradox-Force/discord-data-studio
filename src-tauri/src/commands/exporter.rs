@@ -1,12 +1,12 @@
 use tauri::command;
 
 #[command]
-pub async fn validate_guild(guild_id: String) -> Result<bool, String> {
+pub async fn validate_guild(_guild_id: String) -> Result<bool, String> {
     Ok(true)
 }
 
 #[command]
-pub async fn start_server_export(guild_id: String) -> Result<(), String> {
+pub async fn start_server_export(_guild_id: String) -> Result<(), String> {
     Ok(())
 }
 

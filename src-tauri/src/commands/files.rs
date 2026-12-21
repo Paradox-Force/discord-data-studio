@@ -6,12 +6,12 @@ pub async fn select_directory() -> Result<String, String> {
 }
 
 #[command]
-pub async fn download_attachments(urls: Vec<String>) -> Result<(), String> {
+pub async fn download_attachments(_urls: Vec<String>) -> Result<(), String> {
     Ok(())
 }
 
 #[command]
-pub async fn save_archive(data: String) -> Result<(), String> {
+pub async fn save_archive(_data: String) -> Result<(), String> {
     Ok(())
 }
 
