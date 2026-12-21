@@ -1,32 +1,29 @@
 [package]
 name = "discord-data-studio"
-version = "2.0.0"
+version = "1.7.0"
 description = "Discord Data Studio - Tauri Edition"
 authors = ["Burak Behlül"]
-license = "Apache-2.0"
-repository = "https://github.com/burakbehlull/discord-data-studio"
+license = "ISC"
+repository = "https://github.com/Paradox-Force/discord-data-studio"
 edition = "2021"
 
 [build-dependencies]
-tauri-build = { version = "1.5", features = [] }
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "1.5", features = ["api-all", "dialog-all", "fs-all", "path-all", "shell-open", "window-all"] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-tokio = { version = "1.35", features = ["full"] }
-reqwest = { version = "0.11", features = ["json", "multipart", "stream"] }
-tokio-tungstenite = "0.21"
+tauri = { version = "2", features = ["devtools"] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json", "multipart", "stream"] }
+tokio-tungstenite = "0.23"
 futures-util = "0.3"
 chrono = { version = "0.4", features = ["serde"] }
-regex = "1.10"
-dirs = "5.0"
-anyhow = "1.0"
-thiserror = "1.0"
-
-[features]
-default = ["custom-protocol"]
-custom-protocol = ["tauri/custom-protocol"]
+regex = "1"
+dirs = "5"
+anyhow = "1"
+thiserror = "1"
 
 [profile.release]
 panic = "abort"
