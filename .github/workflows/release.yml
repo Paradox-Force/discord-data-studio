@@ -72,6 +72,17 @@ jobs:
           prerelease: false
           args: --verbose
 
+      - name: Create Portable Version
+        run: |
+          $exePath = "src-tauri\target\release\Discord Data Studio.exe"
+          $portablePath = "src-tauri\target\release\Discord-Data-Studio-${{ github.ref_name }}-portable.exe"
+          if (Test-Path $exePath) {
+            Copy-Item $exePath $portablePath
+            Write-Host "Portable version created: $portablePath"
+          } else {
+            Write-Host "Main exe not found at $exePath"
+          }
+
       - name: Upload MSI artifact
         uses: actions/upload-artifact@v4
         with:
@@ -88,4 +99,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: discord-data-studio-portable
-          path: src-tauri/target/release/bundle/portable/*.exe
+          path: src-tauri/target/release/Discord-Data-Studio-${{ github.ref_name }}-portable.exe
+        continue-on-error: true
+
+      - name: Upload Portable to Release
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: src-tauri/target/release/Discord-Data-Studio-${{ github.ref_name }}-portable.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
