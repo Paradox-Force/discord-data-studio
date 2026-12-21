@@ -4,8 +4,8 @@
   "description": "Discord verilerinizi analiz etmek için kullanabileceğiniz bir araç",
   "type": "module",
   "scripts": {
-    "dev": "tauri dev",
-    "build": "tauri build",
+    "dev": "vite",
+    "build": "vite build",
     "tauri": "tauri"
   },
   "keywords": [
