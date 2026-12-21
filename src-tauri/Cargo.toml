@@ -16,14 +16,14 @@ tauri-plugin-shell = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["full"] }
+anyhow = "1"
 # Future dependencies - will be used for Discord API integration
+# thiserror = "1"
 # reqwest = { version = "0.12", features = ["json", "multipart", "stream"] }
 # tokio-tungstenite = "0.23"
 # chrono = { version = "0.4", features = ["serde"] }
 # regex = "1"
 # dirs = "5"
-anyhow = "1"
-thiserror = "1"
 
 [profile.release]
 panic = "abort"
