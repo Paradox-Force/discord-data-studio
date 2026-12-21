@@ -44,14 +44,21 @@ jobs:
       - name: Create Portable Version
         run: |
           $exePath = "src-tauri\target\release\Discord Data Studio.exe"
-          $portablePath = "src-tauri\target\release\Discord-Data-Studio-${{ github.ref_name }}-portable.exe"
+          $version = "${{ github.ref_name }}".Replace("v", "")
+          $portablePath = "src-tauri\target\release\Discord.Data.Studio_${version}_x64-portable.exe"
+          
+          Write-Host "Looking for exe at: $exePath"
+          Write-Host "Will create portable at: $portablePath"
+          
           if (Test-Path $exePath) {
-            Copy-Item $exePath $portablePath
-            Write-Host "Portable version created: $portablePath"
-            Write-Host "File exists: $(Test-Path $portablePath)"
+            Copy-Item $exePath $portablePath -Force
+            Write-Host "✓ Portable version created successfully"
+            Write-Host "File size: $((Get-Item $portablePath).Length / 1MB) MB"
           } else {
-            Write-Host "ERROR: Main exe not found at $exePath"
-            Get-ChildItem "src-tauri\target\release" -Filter "*.exe"
+            Write-Host "ERROR: Main exe not found!"
+            Write-Host "Contents of release folder:"
+            Get-ChildItem "src-tauri\target\release" -Filter "*.exe" | ForEach-Object { Write-Host "  - $($_.Name)" }
+            exit 1
           }
 
       - name: Create Release
@@ -85,7 +92,7 @@ jobs:
           files: |
             src-tauri/target/release/bundle/msi/*.msi
             src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/Discord-Data-Studio-${{ github.ref_name }}-portable.exe
+            src-tauri/target/release/Discord.Data.Studio_*_x64-portable.exe
           draft: false
           prerelease: false
         env:
