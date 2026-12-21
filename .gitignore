@@ -52,3 +52,7 @@ build
 # Environment variables
 .env
 .env.*
+
+# Tauri
+src-tauri/target
+src-tauri/gen
