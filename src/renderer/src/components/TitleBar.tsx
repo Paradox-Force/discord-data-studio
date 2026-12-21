@@ -30,10 +30,10 @@ export default function TitleBar() {
   return (
     <div 
       data-tauri-drag-region
-      className="h-8 bg-[#0a0a0f] flex items-center justify-between px-3 select-none"
+      className="h-8 bg-background flex items-center justify-between px-3 select-none"
     >
       {/* Logo ve Başlık */}
-      <div className="flex items-center gap-2 text-sm text-gray-400" data-tauri-drag-region>
+      <div className="flex items-center gap-2 text-sm text-gray-300" data-tauri-drag-region>
         <div className="w-5 h-5 bg-gradient-to-br from-blue-500 to-purple-600 rounded flex items-center justify-center text-white text-xs font-bold">
           D
         </div>
@@ -45,7 +45,7 @@ export default function TitleBar() {
         {/* Minimize */}
         <button
           onClick={handleMinimize}
-          className="w-12 h-8 flex items-center justify-center text-gray-500 transition-colors"
+          className="w-12 h-8 flex items-center justify-center text-gray-400 hover:text-gray-200 transition-colors"
           aria-label="Minimize"
         >
           <Minus className="w-4 h-4" />
@@ -54,7 +54,7 @@ export default function TitleBar() {
         {/* Maximize/Restore */}
         <button
           onClick={handleMaximize}
-          className="w-12 h-8 flex items-center justify-center text-gray-500 transition-colors"
+          className="w-12 h-8 flex items-center justify-center text-gray-400 hover:text-gray-200 transition-colors"
           aria-label={isMaximized ? "Restore" : "Maximize"}
         >
           <Square className="w-3.5 h-3.5" />
@@ -63,7 +63,7 @@ export default function TitleBar() {
         {/* Close */}
         <button
           onClick={handleClose}
-          className="w-12 h-8 flex items-center justify-center text-gray-500 transition-colors"
+          className="w-12 h-8 flex items-center justify-center text-gray-400 hover:text-red-400 transition-colors"
           aria-label="Close"
         >
           <X className="w-4 h-4" />

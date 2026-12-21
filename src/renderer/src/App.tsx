@@ -71,7 +71,7 @@ const App: React.FC = () => {
 
   if (!token) {
     return (
-      <div className="flex flex-col h-screen bg-[#0a0a0f]">
+      <div className="flex flex-col h-screen bg-background">
         <TitleBar />
         <div className="flex flex-col items-center justify-center flex-1 p-4 relative overflow-hidden">
           {/* Decorative elements */}
@@ -217,7 +217,7 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-[#0a0a0f] overflow-hidden">
+    <div className="flex flex-col h-screen bg-background overflow-hidden">
       <TitleBar />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
