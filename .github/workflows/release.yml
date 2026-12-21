@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Tauri app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Discord Data Studio ${{ github.ref_name }}'
+          releaseBody: |
+            ## 🚀 What's New
+
+            ### Features in this release:
+            - 📊 **Dashboard Analytics**: Real-time message statistics and activity tracking
+            - 🗑️ **Message Management**: Bulk delete messages with advanced filters
+            - 👥 **User Tracker**: Monitor user activities and message patterns
+            - 📤 **Server Export**: Export server data including channels, messages, and members
+            - 📥 **Server Upload**: Upload previously exported server data
+            - 👻 **Ghost Mode**: Stealth channel indexing without appearing in DMs
+            - 🕒 **Deleted History**: Track and view deleted messages
+            - ⚙️ **Settings**: Customizable preferences and configurations
+
+            ### Installation
+            - **Windows Installer (.msi)**: Recommended for most users
+            - **Windows Portable (.exe)**: No installation required
+
+            ### Full Changelog
+            See all changes: https://github.com/${{ github.repository }}/compare/${{ github.ref_name }}
+
+            ---
+            ⚠️ **Note**: This tool is for educational purposes. Use responsibly and comply with Discord's Terms of Service.
+          releaseDraft: false
+          prerelease: false
+          args: --verbose
+
+      - name: Upload MSI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: discord-data-studio-msi
+          path: src-tauri/target/release/bundle/msi/*.msi
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: discord-data-studio-exe
+          path: src-tauri/target/release/bundle/nsis/*.exe
