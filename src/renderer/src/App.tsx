@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useStore } from './store/useStore'
 import { discordApi } from './services/discordApi'
 import TitleBar from './components/TitleBar'
+import SplashScreen from './components/SplashScreen'
 import Sidebar from './components/Sidebar'
 import MessageViewer from './components/MessageViewer'
 import FilterPanel from './components/FilterPanel'
@@ -19,6 +20,7 @@ const App: React.FC = () => {
   const [inputToken, setInputToken] = useState('')
   const [isVerifying, setIsVerifying] = useState(false)
   const [isLoadingChannels, setIsLoadingChannels] = useState(false)
+  const [showSplash, setShowSplash] = useState(true)
 
   const handleLogin = async () => {
     if (!inputToken) return
@@ -60,6 +62,11 @@ const App: React.FC = () => {
       setError(err.response?.status === 401 ? 'Invalid Discord Token' : 'Failed to connect to Discord')
       setIsVerifying(false)
     }
+  }
+
+  // Show splash screen first
+  if (showSplash) {
+    return <SplashScreen onComplete={() => setShowSplash(false)} />
   }
 
   if (!token) {
