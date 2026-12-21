@@ -43,7 +43,7 @@ jobs:
 
       - name: Create Portable Version
         run: |
-          $exePath = "src-tauri\target\release\Discord Data Studio.exe"
+          $exePath = "src-tauri\target\release\discord-data-studio.exe"
           $version = "${{ github.ref_name }}".Replace("v", "")
           $portablePath = "src-tauri\target\release\Discord.Data.Studio_${version}_x64-portable.exe"
           
