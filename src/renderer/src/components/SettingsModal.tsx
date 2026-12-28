@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { X, Settings as SettingsIcon } from 'lucide-react'
 import { cn } from '../lib/utils'
+import { useStore } from '../store/useStore'
 
 interface SettingsModalProps {
   isOpen: boolean
@@ -8,7 +9,8 @@ interface SettingsModalProps {
 }
 
 const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
-  const [trackDeletedMessages, setTrackDeletedMessages] = useState(true)
+  const { token } = useStore()
+  const [trackDeletedMessages, setTrackDeletedMessages] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -21,7 +23,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
     setIsLoading(true)
     try {
       const config = await window.api.getConfig()
-      setTrackDeletedMessages(config.trackDeletedMessages ?? true)
+      setTrackDeletedMessages(config.trackDeletedMessages ?? false)
     } catch (err) {
       console.error('Failed to load settings:', err)
     } finally {
@@ -32,6 +34,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
   const handleSave = async () => {
     try {
       await window.api.updateConfig({ trackDeletedMessages })
+      if (token) {
+        await window.api.startWatcher(token)
+      }
       onClose()
     } catch (err) {
       console.error('Failed to save settings:', err)

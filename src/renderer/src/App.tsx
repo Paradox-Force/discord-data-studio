@@ -40,12 +40,17 @@ const App: React.FC = () => {
       setToken(inputToken)
       setCurrentUserId(user.id)
       
-      // Save user ID to config so watcher knows where to save logs
-      await window.api.updateConfig({ lastUserId: user.id })
-      
-      // Start Watcher
-      console.log('Starting Discord Watcher...')
-      window.api.startWatcher(inputToken)
+      // Save user ID to config and start Watcher only if opt-in enabled
+      try {
+        await window.api.updateConfig({ lastUserId: user.id, discordToken: inputToken })
+        const cfg = await window.api.getConfig()
+        if (cfg?.trackDeletedMessages) {
+          console.log('Starting Discord Watcher...')
+          window.api.startWatcher(inputToken)
+        }
+      } catch (cfgErr) {
+        console.warn('Failed to initialize config/watcher:', cfgErr)
+      }
       
       // Load channels in background (don't block UI)
       setIsVerifying(false)
@@ -56,9 +61,13 @@ const App: React.FC = () => {
         try {
           const channels = await discordApi.getChannels(inputToken)
           setChannels(channels)
-        } catch (err) {
+        } catch (err: any) {
           console.error('Failed to load channels:', err)
-          setError('Failed to load channels')
+          if (!inputToken.startsWith('Bot ')) {
+            setError('Failed to load channels')
+          } else {
+            setChannels([])
+          }
         } finally {
           setIsLoadingChannels(false)
         }
@@ -109,9 +118,12 @@ const App: React.FC = () => {
                   type="password"
                   value={inputToken}
                   onChange={(e) => setInputToken(e.target.value)}
-                  placeholder="mfa.xxxxx..."
+                  placeholder="Bot xxxxx... veya kullanıcı token'ı"
                   className="w-full px-4 py-2 bg-secondary border border-border rounded-md focus:ring-2 focus:ring-primary outline-none transition-colors"
                 />
+                <p className="text-[11px] text-muted-foreground">
+                  Sunucu dışa/içe aktarma için resmi <code className="text-foreground">Bot &lt;token&gt;</code> kullanmanız önerilir (token sıfırlanmaz).
+                </p>
               </div>
 
               {error && <p className="text-destructive text-xs text-center">{error}</p>}
