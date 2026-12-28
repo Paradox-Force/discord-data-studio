@@ -111,7 +111,7 @@ export default function TitleBar() {
         </div>
         <span className="font-medium">Discord Data Studio</span>
         <span className="text-xs text-gray-400 font-mono">
-          v{updateInfo?.currentVersion ?? '1.7.7'} {t.versionSuffix}
+          v{updateInfo?.currentVersion ?? '1.8.0'} {t.versionSuffix}
         </span>
       </div>
 
