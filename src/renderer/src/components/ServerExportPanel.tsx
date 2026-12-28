@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import ServerUploadModal from './ServerUploadModal'
+import { useTranslation } from '../lib/i18n'
 
 interface ExportProgress {
   stage: 'init' | 'channels' | 'messages' | 'media' | 'complete' | 'error'
@@ -36,6 +37,7 @@ interface ExportProgress {
 
 const ServerExportPanel: React.FC = () => {
   const { token } = useStore()
+  const { t } = useTranslation()
   const [guildId, setGuildId] = useState('')
   const [outputPath, setOutputPath] = useState('')
   const [guildInfo, setGuildInfo] = useState<any>(null)
@@ -136,13 +138,13 @@ const ServerExportPanel: React.FC = () => {
 
   const getStageText = (stage: string) => {
     switch (stage) {
-      case 'init': return 'Başlatılıyor...'
-      case 'channels': return 'Kanallar alınıyor...'
-      case 'messages': return 'Mesajlar indiriliyor...'
-      case 'media': return 'Medya dosyaları indiriliyor...'
-      case 'complete': return 'Tamamlandı!'
-      case 'error': return 'Hata oluştu'
-      default: return 'İşleniyor...'
+      case 'init': return t.stageInit
+      case 'channels': return t.stageChannels
+      case 'messages': return t.stageMessages
+      case 'media': return t.stageMedia
+      case 'complete': return t.stageComplete
+      case 'error': return t.stageError
+      default: return t.stageProcessing
     }
   }
 

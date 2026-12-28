@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke } from '@tauri-apps/api/core';
-import { Minus, Square, X, ArrowUpCircle, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Minus, Square, X, ArrowUpCircle, CheckCircle2, RefreshCw, Globe } from 'lucide-react';
+import { useTranslation } from '../lib/i18n';
 
 interface UpdateInfo {
   currentVersion: string;
@@ -13,6 +14,7 @@ interface UpdateInfo {
 }
 
 export default function TitleBar() {
+  const { t, language, setLanguage } = useTranslation();
   const [isMaximized, setIsMaximized] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
@@ -109,29 +111,29 @@ export default function TitleBar() {
         </div>
         <span className="font-medium">Discord Data Studio</span>
         <span className="text-xs text-gray-400 font-mono">
-          v{updateInfo?.currentVersion ?? '1.7.7'} sürümü
+          v{updateInfo?.currentVersion ?? '1.7.7'} {t.versionSuffix}
         </span>
       </div>
 
-      {/* Güncelleme Durumu - NO drag region */}
+      {/* Güncelleme & Dil Durumu - NO drag region */}
       <div className="flex items-center gap-1.5 ml-2">
         {updateInfo?.hasUpdate ? (
           <button
             type="button"
             onClick={handleOpenRelease}
-            title={`GitHub'da yeni sürüm mevcut: v${updateInfo.latestVersion}`}
+            title={`${t.newVersionTooltip}: v${updateInfo.latestVersion}`}
             className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition-colors"
           >
             <ArrowUpCircle className="w-3 h-3" />
-            <span>Yeni Sürüm: v{updateInfo.latestVersion}</span>
+            <span>{t.newVersion}: v{updateInfo.latestVersion}</span>
           </button>
         ) : updateInfo && !updateInfo.error ? (
           <span
-            title={`En güncel sürümü kullanıyorsunuz (v${updateInfo.latestVersion})`}
+            title={`${t.upToDateTooltip} (v${updateInfo.latestVersion})`}
             className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] text-gray-400 bg-white/5 border border-white/10"
           >
             <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-            <span>Güncel</span>
+            <span>{t.upToDate}</span>
           </span>
         ) : null}
 
@@ -139,11 +141,21 @@ export default function TitleBar() {
           type="button"
           onClick={checkUpdates}
           disabled={isCheckingUpdate}
-          title="Güncellemeleri kontrol et"
+          title={t.checkUpdates}
           className="p-1 text-gray-400 hover:text-gray-200 transition-colors disabled:opacity-50"
           aria-label="Check for updates"
         >
           <RefreshCw className={`w-3 h-3 ${isCheckingUpdate ? 'animate-spin' : ''}`} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setLanguage(language === 'tr' ? 'en' : 'tr')}
+          title={t.languageLabel}
+          className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium text-gray-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+        >
+          <Globe className="w-3 h-3" />
+          <span>{language.toUpperCase()}</span>
         </button>
       </div>
 

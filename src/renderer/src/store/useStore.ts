@@ -1,5 +1,16 @@
 import { create } from 'zustand'
 import { DiscordChannel, DiscordMessage } from '@shared/types'
+import type { Language } from '../lib/i18n'
+
+const getInitialLanguage = (): Language => {
+  try {
+    const saved = localStorage.getItem('dds_language')
+    if (saved === 'en' || saved === 'tr') return saved
+  } catch {
+    // ignore
+  }
+  return 'tr'
+}
 
 interface AppState {
   token: string | null
@@ -12,6 +23,7 @@ interface AppState {
   isDeletedModalOpen: boolean
   error: string | null
   currentUserId: string | null
+  language: Language
   
   setToken: (token: string | null) => void
   setChannels: (channels: DiscordChannel[]) => void
@@ -25,6 +37,7 @@ interface AppState {
   setDeletedModalOpen: (isOpen: boolean) => void
   setError: (error: string | null) => void
   setCurrentUserId: (id: string | null) => void
+  setLanguage: (lang: Language) => void
   reset: () => void
 }
 
@@ -39,6 +52,7 @@ export const useStore = create<AppState>((set) => ({
   isDeletedModalOpen: false,
   error: null,
   currentUserId: null,
+  language: getInitialLanguage(),
 
   setToken: (token) => set({ token }),
   setChannels: (channels) => set({ channels }),
@@ -60,6 +74,14 @@ export const useStore = create<AppState>((set) => ({
   setDeletedModalOpen: (isOpen) => set({ isDeletedModalOpen: isOpen }),
   setError: (error) => set({ error }),
   setCurrentUserId: (id) => set({ currentUserId: id }),
+  setLanguage: (language) => {
+    try {
+      localStorage.setItem('dds_language', language)
+    } catch {
+      // ignore
+    }
+    set({ language })
+  },
   reset: () => {
     // Clear token from config on logout
     window.api.updateConfig({ discordToken: null })

@@ -9,6 +9,7 @@ import MessageViewer from './components/MessageViewer'
 import FilterPanel from './components/FilterPanel'
 import { AlertTriangle, Lock, LogOut, Loader2 } from 'lucide-react'
 import { cn } from './lib/utils'
+import { useTranslation } from './lib/i18n'
 
 // Lazy load heavy components
 const DeletedMessagesModal = React.lazy(() => import('./components/DeletedMessagesModal'))
@@ -18,6 +19,7 @@ const ServerExportPanel = React.lazy(() => import('./components/ServerExportPane
 
 const App: React.FC = () => {
   const { token, setToken, setChannels, setError, error, reset, isArchiveView, selectedChannelId, view, setView } = useStore()
+  const { t } = useTranslation()
   const [inputToken, setInputToken] = useState('')
   const [isVerifying, setIsVerifying] = useState(false)
   const [isLoadingChannels, setIsLoadingChannels] = useState(false)
@@ -96,33 +98,32 @@ const App: React.FC = () => {
                   <Lock className="w-10 h-10 text-primary" />
                 </div>
               </div>
-              <h1 className="text-3xl font-bold">Discord Manager</h1>
-              <p className="text-muted-foreground text-sm">Professional Message Studio</p>
+              <h1 className="text-3xl font-bold">{t.appTitle}</h1>
+              <p className="text-muted-foreground text-sm">{t.appSubtitle}</p>
             </div>
 
             <div className="space-y-4">
               <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg space-y-2">
                 <div className="flex items-center gap-2 text-destructive font-semibold text-sm">
                   <AlertTriangle className="w-4 h-4" />
-                  <span>Account Risk Warning</span>
+                  <span>{t.accountRiskTitle}</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Using a self-bot or manual token authentication is against Discord's Terms of Service. 
-                  Use this tool responsibly. We do not store your token permanently.
+                  {t.accountRiskDesc}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Discord Token</label>
+                <label className="text-sm font-medium">{t.discordTokenLabel}</label>
                 <input
                   type="password"
                   value={inputToken}
                   onChange={(e) => setInputToken(e.target.value)}
-                  placeholder="Bot xxxxx... veya kullanıcı token'ı"
+                  placeholder={t.tokenPlaceholder}
                   className="w-full px-4 py-2 bg-secondary border border-border rounded-md focus:ring-2 focus:ring-primary outline-none transition-colors"
                 />
                 <p className="text-[11px] text-muted-foreground">
-                  Sunucu dışa/içe aktarma için resmi <code className="text-foreground">Bot &lt;token&gt;</code> kullanmanız önerilir (token sıfırlanmaz).
+                  {t.botTokenHint}
                 </p>
               </div>
 
@@ -133,7 +134,7 @@ const App: React.FC = () => {
                 disabled={isVerifying || !inputToken}
                 className="w-full py-2 bg-primary text-primary-foreground rounded-md font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
               >
-                {isVerifying ? 'Verifying...' : 'Access My Data'}
+                {isVerifying ? t.verifying : t.accessMyData}
               </button>
             </div>
           </div>
@@ -150,7 +151,7 @@ const App: React.FC = () => {
           <React.Suspense fallback={
             <div className="flex flex-col items-center gap-4">
               <Loader2 className="w-12 h-12 text-primary animate-spin" />
-              <p className="text-muted-foreground">Ayarlar yükleniyor...</p>
+              <p className="text-muted-foreground">{t.loadingSettings}</p>
             </div>
           }>
             <SettingsModal isOpen={true} onClose={() => setView('messages')} />
@@ -165,7 +166,7 @@ const App: React.FC = () => {
           <div className="flex-1 flex items-center justify-center">
             <div className="flex flex-col items-center gap-4">
               <Loader2 className="w-12 h-12 text-primary animate-spin" />
-              <p className="text-muted-foreground">Kullanıcı izleme paneli yükleniyor...</p>
+              <p className="text-muted-foreground">{t.loadingUserTracking}</p>
             </div>
           </div>
         }>
@@ -180,7 +181,7 @@ const App: React.FC = () => {
           <div className="flex-1 flex items-center justify-center">
             <div className="flex flex-col items-center gap-4">
               <Loader2 className="w-12 h-12 text-primary animate-spin" />
-              <p className="text-muted-foreground">Server Export yükleniyor...</p>
+              <p className="text-muted-foreground">{t.loadingServerExport}</p>
             </div>
           </div>
         }>

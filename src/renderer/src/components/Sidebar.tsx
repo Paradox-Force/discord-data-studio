@@ -2,9 +2,11 @@ import React, { useState } from 'react'
 import { useStore } from '../store/useStore'
 import { Search, User, Trash2, Terminal, Settings as SettingsIcon, Eye, Server } from 'lucide-react'
 import { cn } from '../lib/utils'
+import { useTranslation } from '../lib/i18n'
 
 const Sidebar: React.FC = () => {
   const { channels, selectedChannelId, setSelectedChannelId, token, addChannel, view, setView } = useStore()
+  const { t } = useTranslation()
   const [search, setSearch] = useState('')
   const [manualId, setManualId] = useState('')
   const [targetUserId, setTargetUserId] = useState('')
@@ -104,7 +106,7 @@ const Sidebar: React.FC = () => {
     <aside className="w-72 border-r border-border flex flex-col bg-card/30">
       <div className="p-4 border-b border-border space-y-4">
         <div className="flex items-center justify-between px-2">
-          <h1 className="font-bold text-lg">Conversations</h1>
+          <h1 className="font-bold text-lg">{t.conversations}</h1>
         </div>
 
         {/* Global Navigation */}
@@ -122,7 +124,7 @@ const Sidebar: React.FC = () => {
             )}
           >
             <Trash2 className="w-5 h-5" />
-            <span>Deleted Vault</span>
+            <span>{t.deletedVault}</span>
             {useStore.getState().isDeletedModalOpen && <div className="ml-auto w-2 h-2 bg-white rounded-full animate-pulse" />}
           </button>
 
@@ -136,7 +138,7 @@ const Sidebar: React.FC = () => {
             )}
           >
             <Eye className="w-5 h-5" />
-            <span>Kullanıcı İzleme</span>
+            <span>{t.userTracking}</span>
             {view === 'userTracking' && <div className="ml-auto w-2 h-2 bg-white rounded-full animate-pulse" />}
           </button>
 
@@ -150,7 +152,7 @@ const Sidebar: React.FC = () => {
             )}
           >
             <Server className="w-5 h-5" />
-            <span>Server Export</span>
+            <span>{t.serverExport}</span>
             {view === 'serverExport' && <div className="ml-auto w-2 h-2 bg-white rounded-full animate-pulse" />}
           </button>
 
@@ -164,7 +166,7 @@ const Sidebar: React.FC = () => {
             )}
           >
             <SettingsIcon className="w-5 h-5" />
-            <span>Ayarlar</span>
+            <span>{t.settings}</span>
             {view === 'settings' && <div className="ml-auto w-2 h-2 bg-white rounded-full animate-pulse" />}
           </button>
         </div>
@@ -173,7 +175,7 @@ const Sidebar: React.FC = () => {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Search DMs..."
+            placeholder={t.searchDms}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-9 pr-4 py-1.5 bg-secondary/50 border border-border rounded-md text-sm focus:ring-1 focus:ring-primary outline-none"
@@ -183,12 +185,12 @@ const Sidebar: React.FC = () => {
         <div className="flex flex-col gap-2 p-1 bg-primary/5 rounded-lg border border-primary/20">
           <div className="flex items-center gap-1.5 px-2 py-1">
             <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-            <span className="text-[10px] font-bold uppercase tracking-tighter text-primary">Stealth Channel Indexer</span>
+            <span className="text-[10px] font-bold uppercase tracking-tighter text-primary">{t.stealthIndexer}</span>
           </div>
           <div className="flex flex-col gap-1.5 px-1 pb-1">
             <input
               type="text"
-              placeholder="Target User ID (Optional)"
+              placeholder={t.targetUserId}
               value={targetUserId}
               onChange={(e) => setTargetUserId(e.target.value)}
               className="w-full px-2.5 py-1 bg-background border border-border rounded-md text-[10px] outline-none focus:ring-1 focus:ring-primary transition-all"
@@ -204,8 +206,8 @@ const Sidebar: React.FC = () => {
                   className="w-3 h-3 accent-purple-500"
                 />
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] font-bold text-purple-400">👻 Gizli Mod</span>
-                  <span className="text-[8px] text-muted-foreground">(DM'de gözükmesin)</span>
+                  <span className="text-[9px] font-bold text-purple-400">{t.ghostMode}</span>
+                  <span className="text-[8px] text-muted-foreground">{t.ghostModeDesc}</span>
                 </div>
               </label>
             )}
@@ -213,7 +215,7 @@ const Sidebar: React.FC = () => {
             <div className="flex gap-1.5">
               <input
                 type="text"
-                placeholder="Target Channel ID"
+                placeholder={t.targetChannelId}
                 value={manualId}
                 onChange={(e) => setManualId(e.target.value)}
                 className="flex-1 px-2.5 py-1 bg-background border border-border rounded-md text-[10px] outline-none focus:ring-1 focus:ring-primary transition-all"
@@ -223,7 +225,7 @@ const Sidebar: React.FC = () => {
                 disabled={isAdding || (!manualId && !targetUserId)}
                 className="px-3 py-1 bg-primary text-primary-foreground rounded-md text-[10px] font-black uppercase tracking-widest disabled:opacity-50 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/20"
               >
-                {isAdding ? '...' : 'Fetch'}
+                {isAdding ? '...' : t.fetch}
               </button>
             </div>
           </div>
@@ -238,16 +240,16 @@ const Sidebar: React.FC = () => {
             </div>
             <div className="space-y-2">
               <p className="text-sm font-semibold text-foreground animate-pulse">
-                Kanallar yükleniyor...
+                {t.loadingChannels}
               </p>
               <p className="text-xs text-muted-foreground">
-                Bu birkaç saniye sürebilir
+                {t.mayTakeSeconds}
               </p>
             </div>
           </div>
         ) : filteredChannels.length === 0 ? (
           <div className="p-8 text-center text-muted-foreground text-sm">
-            {channels.length === 0 ? 'No conversations available' : 'No conversations found'}
+            {channels.length === 0 ? t.noConversations : t.noConversationsFound}
           </div>
         ) : (
           <div className="p-2 space-y-1">
@@ -319,7 +321,7 @@ const Sidebar: React.FC = () => {
             className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-foreground transition-all text-xs font-mono border border-dashed border-border hover:border-primary/50"
           >
             <Terminal className="w-4 h-4" />
-            <span>Open DevTools</span>
+            <span>{t.openDevTools}</span>
           </button>
         )}
       </div>

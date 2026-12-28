@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { X, Settings as SettingsIcon } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { useStore } from '../store/useStore'
+import { useTranslation } from '../lib/i18n'
 
 interface SettingsModalProps {
   isOpen: boolean
@@ -10,6 +11,7 @@ interface SettingsModalProps {
 
 const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
   const { token } = useStore()
+  const { t, language, setLanguage } = useTranslation()
   const [trackDeletedMessages, setTrackDeletedMessages] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
@@ -33,7 +35,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
 
   const handleSave = async () => {
     try {
-      await window.api.updateConfig({ trackDeletedMessages })
+      await window.api.updateConfig({ trackDeletedMessages, language })
       if (token) {
         await window.api.startWatcher(token)
       }
@@ -54,7 +56,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
             <div className="p-2 bg-primary/20 rounded-lg">
               <SettingsIcon className="w-5 h-5 text-primary" />
             </div>
-            <h2 className="text-xl font-bold">Ayarlar</h2>
+            <h2 className="text-xl font-bold">{t.settingsTitle}</h2>
           </div>
           <button
             onClick={onClose}
@@ -67,17 +69,17 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
         {/* Content */}
         <div className="p-6 space-y-6">
           {isLoading ? (
-            <div className="text-center py-8 text-muted-foreground">Yükleniyor...</div>
+            <div className="text-center py-8 text-muted-foreground">{t.loading}</div>
           ) : (
             <>
               {/* Deleted Messages Tracking */}
               <div className="space-y-3">
-                <h3 className="font-semibold text-lg">Genel Ayarlar</h3>
+                <h3 className="font-semibold text-lg">{t.generalSettings}</h3>
                 <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-lg border border-border">
                   <div className="space-y-1">
-                    <p className="font-medium">Silinen Mesajları İzle</p>
+                    <p className="font-medium">{t.trackDeletedMessages}</p>
                     <p className="text-sm text-muted-foreground">
-                      Kapalı olduğunda silinen mesajlar kaydedilmez
+                      {t.trackDeletedDesc}
                     </p>
                   </div>
                   <button
@@ -95,12 +97,47 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
                     />
                   </button>
                 </div>
+
+                <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-lg border border-border">
+                  <div className="space-y-1">
+                    <p className="font-medium">{t.languageLabel}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {t.languageDesc}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setLanguage('tr')}
+                      className={cn(
+                        'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors',
+                        language === 'tr'
+                          ? 'bg-primary text-primary-foreground border-primary'
+                          : 'bg-secondary/50 border-border hover:bg-secondary'
+                      )}
+                    >
+                      Türkçe
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLanguage('en')}
+                      className={cn(
+                        'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors',
+                        language === 'en'
+                          ? 'bg-primary text-primary-foreground border-primary'
+                          : 'bg-secondary/50 border-border hover:bg-secondary'
+                      )}
+                    >
+                      English
+                    </button>
+                  </div>
+                </div>
               </div>
 
               {/* Info Box */}
               <div className="p-4 bg-primary/10 border border-primary/20 rounded-lg">
                 <p className="text-sm text-muted-foreground">
-                  Ayarlar değişiklikleri hemen uygulanır. Kullanıcı izleme ayarları için "Kullanıcı İzleme" panelini kullanın.
+                  {t.settingsInfo}
                 </p>
               </div>
             </>
@@ -113,14 +150,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
             onClick={onClose}
             className="px-4 py-2 bg-secondary hover:bg-secondary/80 rounded-lg font-medium transition-colors"
           >
-            İptal
+            {t.cancel}
           </button>
           <button
             onClick={handleSave}
             disabled={isLoading}
             className="px-4 py-2 bg-primary text-primary-foreground hover:opacity-90 rounded-lg font-medium transition-opacity disabled:opacity-50"
           >
-            Kaydet
+            {t.save}
           </button>
         </div>
       </div>
