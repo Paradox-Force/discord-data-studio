@@ -41,6 +41,10 @@ fn main() {
             files::save_archive,
             files::load_archive,
             files::toggle_dev_tools,
+
+            // Updater commands
+            updater::check_for_updates,
+            updater::open_release_url,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

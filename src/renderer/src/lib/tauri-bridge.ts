@@ -61,5 +61,8 @@ export function initTauriBridge() {
         unlisten.then(fn => fn());
       };
     },
+    // Updater operations
+    checkForUpdates: () => invoke('check_for_updates'),
+    openReleaseUrl: (url: string) => invoke('open_release_url', { url }),
   };
 }
